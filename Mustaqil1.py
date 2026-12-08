@@ -1,48 +1,32 @@
 import sys
-from PyQt5.QtWidgets import QApplication, QLabel, QWidget, QLineEdit, QPushButton
-
+try:
+    from PyQt5.QtWidgets import (
+        QApplication, QWidget, QLineEdit, QPushButton, QMessageBox
+    )
+except ModuleNotFoundError as error:
+    if error.name == "PyQt5":
+        sys.exit("PyQt5 is not installed. Install it with: python -m pip install PyQt5")
+    raise
+class Window(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("QABUL BO'LIMI")
+        self.setGeometry(100, 100, 650, 400)
+        self.textbox = QLineEdit(self)
+        self.textbox.setGeometry(50, 50, 550, 80)
+        self.textbox.setPlaceholderText("Matn kiriting")
+        self.button = QPushButton("BOSING BRAT!!", self)
+        self.button.setGeometry(50, 180, 200, 60)
+        self.button.clicked.connect(self.show_text)
+    def show_text(self):
+        text = self.textbox.text()
+        QMessageBox.question(
+            self,
+            "Message",
+            "You typed: " + text,
+            QMessageBox.Ok
+        )
 app = QApplication(sys.argv)
-
-oyna = QWidget()
-oyna.setWindowTitle("Parol")
-oyna.resize(400, 180)
-
-parol = "12345"
-urinishlar = 3
-
-username = QLineEdit(oyna)
-username.move(10, 10)
-username.resize(200, 30)
-username.setPlaceholderText("Foydalanuvchi ismi")
-
-password = QLineEdit(oyna)
-password.move(10, 50)
-password.resize(200, 30)
-password.setPlaceholderText("Parolni kiriting")
-password.setEchoMode(QLineEdit.Password)
-
-status = QLabel(oyna)
-status.move(10, 120)
-status.resize(350, 40)
-
-btn = QPushButton("Login", oyna)
-btn.move(10, 90)
-
-def login():
-    global urinishlar
-
-    if password.text() == parol:
-        status.setText("Xush kelibsiz!")
-        btn.setEnabled(False)
-    else:
-        urinishlar -= 1
-        if urinishlar > 0:
-            status.setText(f"Noto‘g‘ri parol. {urinishlar} ta urinish qoldi.")
-        else:
-            status.setText("Urinishlar tugadi.")
-            btn.setEnabled(False)
-
-btn.clicked.connect(login)
-
-oyna.show()
+window = Window()
+window.show()
 sys.exit(app.exec_())

@@ -1,0 +1,23 @@
+import tkinter as tk
+from tkinter import messagebox
+root = tk.Tk()
+root.title("New Contact")
+root.geometry("370x210")
+root.resizable(False, False)
+tk.Label(root, text="Familya", font=("Arial", 12)).place(x=15, y=40)
+first_name = tk.Entry(root, font=("Arial", 12), width=22)
+first_name.place(x=130, y=35)
+tk.Label(root, text="Ism", font=("Arial", 12)).place(x=15, y=80)
+last_name = tk.Entry(root, font=("Arial", 12), width=22)
+last_name.place(x=130, y=75)
+tk.Label(root, text="Telefon Nomer", font=("Arial", 12)).place(x=15, y=120)
+phone = tk.Entry(root, font=("Arial", 12), width=22)
+phone.place(x=165, y=115)
+def add_contact():
+    name = first_name.get()
+    surname = last_name.get()
+    number = phone.get()
+    messagebox.showinfo("Contact", f"Name: {name}\nLast name: {surname}\nPhone: {number}")
+button = tk.Button(root, text="Add new contact", font=("Arial", 12), command=add_contact)
+button.place(x=15, y=165, width=335, height=32)
+root.mainloop()
